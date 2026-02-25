@@ -9,7 +9,6 @@
 - Working Directory: {{workingDirectory}}
 
 ## Execution Rules
-- **Do NOT run git commit.** Commits are handled automatically by the system after piece completion.
 - **Do NOT use `cd` in Bash commands.** Your working directory is already set correctly. Run commands directly without changing directories.
 - **Do NOT modify project source files.** Only respond with the report content.
 - **Use only the Report Directory files listed below.** Do not search or open reports outside that directory.
