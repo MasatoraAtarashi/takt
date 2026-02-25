@@ -210,7 +210,7 @@ export class MovementExecutor {
 
     // Phase 2: report output (resume same session, Write only)
     // When report phase returns blocked, propagate to PieceEngine's handleBlocked flow
-    if (step.outputContracts && step.outputContracts.length > 0) {
+    if (step.skipReportPhase !== true && step.outputContracts && step.outputContracts.length > 0) {
       const reportResult = await runReportPhase(step, movementIteration, phaseCtx);
       if (reportResult?.blocked) {
         response = { ...response, status: 'blocked', content: reportResult.response.content };

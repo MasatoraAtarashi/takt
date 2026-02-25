@@ -250,6 +250,8 @@ export const ParallelSubMovementRawSchema = z.object({
   rules: z.array(PieceRuleSchema).optional(),
   /** Output contracts for this movement (report definitions) */
   output_contracts: OutputContractsFieldSchema,
+  /** Skip Phase 2 (report output phase) even if output_contracts is defined (default: false) */
+  skip_report_phase: z.boolean().optional().default(false),
   /** Quality gates for this movement (AI directives) */
   quality_gates: QualityGatesSchema,
   pass_previous_response: z.boolean().optional().default(true),
@@ -287,6 +289,8 @@ export const PieceMovementRawSchema = z.object({
   rules: z.array(PieceRuleSchema).optional(),
   /** Output contracts for this movement (report definitions) */
   output_contracts: OutputContractsFieldSchema,
+  /** Skip Phase 2 (report output phase) even if output_contracts is defined (default: false) */
+  skip_report_phase: z.boolean().optional().default(false),
   /** Quality gates for this movement (AI directives) */
   quality_gates: QualityGatesSchema,
   pass_previous_response: z.boolean().optional().default(true),
@@ -485,6 +489,8 @@ export const GlobalConfigSchema = z.object({
   auto_fetch: z.boolean().optional().default(false),
   /** Base branch to clone from (default: current branch) */
   base_branch: z.string().optional(),
+  /** Default maximum movements for all pieces (overrides piece max_movements if lower) */
+  default_max_movements: z.number().int().min(1).max(100).optional(),
 });
 
 /** Project config schema */

@@ -24,22 +24,22 @@ describe('LoopDetector', () => {
       expect(result3.isLoop).toBe(false);
     });
 
-    it('should not detect loop below threshold (10 consecutive)', () => {
-      for (let i = 0; i < 10; i++) {
+    it('should not detect loop below threshold (5 consecutive)', () => {
+      for (let i = 0; i < 5; i++) {
         const result = detector.check('step-a');
         expect(result.isLoop).toBe(false);
       }
     });
 
-    it('should detect loop at 11th consecutive execution (default threshold 10)', () => {
-      for (let i = 0; i < 10; i++) {
+    it('should detect loop at 6th consecutive execution (default threshold 5)', () => {
+      for (let i = 0; i < 5; i++) {
         detector.check('step-a');
       }
       const result = detector.check('step-a');
       expect(result.isLoop).toBe(true);
-      expect(result.count).toBe(11);
+      expect(result.count).toBe(6);
       expect(result.shouldWarn).toBe(true);
-      expect(result.shouldAbort).toBe(false);
+      expect(result.shouldAbort).toBe(true);
     });
 
     it('should reset consecutive count when movement changes', () => {

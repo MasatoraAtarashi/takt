@@ -34,6 +34,7 @@ import { ArpeggioRunner } from './ArpeggioRunner.js';
 import { TeamLeaderRunner } from './TeamLeaderRunner.js';
 import { buildRunPaths, type RunPaths } from '../run/run-paths.js';
 import { prepareRuntimeEnvironment } from '../../runtime/runtime-environment.js';
+import { loadGlobalConfig } from '../../../infra/config/global/globalConfig.js';
 
 const log = createLogger('engine');
 
@@ -76,7 +77,14 @@ export class PieceEngine extends EventEmitter {
   constructor(config: PieceConfig, cwd: string, task: string, options: PieceEngineOptions) {
     super();
     this.assertTaskPrefixPair(options.taskPrefix, options.taskColorIndex);
-    this.config = config;
+
+    // Apply global default_max_movements constraint if configured
+    const globalConfig = loadGlobalConfig();
+    const effectiveMaxMovements = globalConfig.defaultMaxMovements !== undefined
+      ? Math.min(config.maxMovements, globalConfig.defaultMaxMovements)
+      : config.maxMovements;
+
+    this.config = { ...config, maxMovements: effectiveMaxMovements };
     this.projectCwd = options.projectCwd;
     this.cwd = cwd;
     this.task = task;
