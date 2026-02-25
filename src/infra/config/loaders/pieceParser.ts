@@ -315,6 +315,7 @@ function normalizeStepFromRaw(
       : undefined) || expandedInstruction || '{task}',
     rules,
     outputContracts: normalizeOutputContracts(step.output_contracts, pieceDir, sections.resolvedReportFormats, context),
+    skipReportPhase: step.skip_report_phase ?? false,
     qualityGates: step.quality_gates,
     passPreviousResponse: step.pass_previous_response ?? true,
     policyContents,

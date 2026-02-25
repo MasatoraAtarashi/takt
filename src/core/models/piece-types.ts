@@ -149,6 +149,8 @@ export interface PieceMovement {
   rules?: PieceRule[];
   /** Output contracts for this movement (report definitions) */
   outputContracts?: OutputContractEntry[];
+  /** Skip Phase 2 (report output phase) even if output_contracts is defined (default: false) */
+  skipReportPhase?: boolean;
   /** Quality gates for this movement (AI directives for completion requirements) */
   qualityGates?: string[];
   passPreviousResponse: boolean;

@@ -10,8 +10,8 @@ import type { LoopCheckResult } from '../types.js';
 
 /** Default loop detection settings */
 const DEFAULT_LOOP_DETECTION: Required<LoopDetectionConfig> = {
-  maxConsecutiveSameStep: 10,
-  action: 'warn',
+  maxConsecutiveSameStep: 5,
+  action: 'abort',
 };
 
 /**

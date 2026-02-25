@@ -222,6 +222,7 @@ export class GlobalConfigManager {
       taskPollIntervalMs: parsed.task_poll_interval_ms,
       autoFetch: parsed.auto_fetch,
       baseBranch: parsed.base_branch,
+      defaultMaxMovements: parsed.default_max_movements,
     };
     validateProviderModelCompatibility(config.provider, config.model);
     this.cachedConfig = config;
@@ -357,6 +358,9 @@ export class GlobalConfigManager {
     }
     if (config.baseBranch) {
       raw.base_branch = config.baseBranch;
+    }
+    if (config.defaultMaxMovements !== undefined) {
+      raw.default_max_movements = config.defaultMaxMovements;
     }
     writeFileSync(configPath, stringifyYaml(raw), 'utf-8');
     this.invalidateCache();

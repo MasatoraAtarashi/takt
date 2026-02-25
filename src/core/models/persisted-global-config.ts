@@ -127,6 +127,8 @@ export interface PersistedGlobalConfig {
   autoFetch?: boolean;
   /** Base branch to clone from (default: current branch) */
   baseBranch?: string;
+  /** Default maximum movements for all pieces (overrides piece max_movements if lower) */
+  defaultMaxMovements?: number;
 }
 
 /** Project-level configuration */
