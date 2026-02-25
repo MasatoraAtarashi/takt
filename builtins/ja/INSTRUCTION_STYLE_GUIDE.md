@@ -37,7 +37,7 @@
 
 ```
 ## 実行コンテキスト（作業ディレクトリ）
-## 実行ルール（git commit禁止、cd禁止、edit権限）
+## 実行ルール（cd禁止、edit権限）
 ## Piece Context（ピース名、Iteration、Movement Iteration、Report Directory）
 ## User Request（自動注入）
 ## Previous Response（自動注入、pass_previous_response: true 時）

@@ -237,7 +237,6 @@ describe('template content integrity', () => {
     const en = loadTemplate('perform_phase1_message', 'en');
     expect(en).toContain('## Execution Context');
     expect(en).toContain('## Execution Rules');
-    expect(en).toContain('Do NOT run git commit');
     expect(en).toContain('Do NOT use `cd`');
     expect(en).toContain('## Piece Context');
     expect(en).toContain('## Instructions');
